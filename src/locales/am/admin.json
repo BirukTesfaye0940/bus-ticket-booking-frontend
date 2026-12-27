@@ -1,0 +1,11 @@
+{
+  "title": "የአስተዳደር ክፍል",
+  "nav": {
+    "overview": "አጠቃላይ እይታ",
+    "buses": "አውቶቡሶች",
+    "routes": "መስመሮች",
+    "schedules": "መርሐግብሮች",
+    "staff": "ሰራተኞች",
+    "notifications": "ማሳወቂያዎች"
+  }
+}

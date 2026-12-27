@@ -1,0 +1,62 @@
+{
+  "appName": "Wayfare",
+  "tagline": "Intercity bus booking",
+  "nav": {
+    "trips": "Trips",
+    "myTickets": "My Tickets",
+    "notifications": "Notifications",
+    "staffPortal": "Staff Portal",
+    "adminConsole": "Admin Console",
+    "signIn": "Sign in",
+    "register": "Create account",
+    "signOut": "Sign out",
+    "account": "Account"
+  },
+  "language": {
+    "label": "Language",
+    "en": "EN",
+    "am": "አማ"
+  },
+  "actions": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "close": "Close",
+    "back": "Back",
+    "search": "Search",
+    "retry": "Retry",
+    "previous": "Previous",
+    "next": "Next",
+    "loading": "Loading…",
+    "view": "View",
+    "add": "Add",
+    "print": "Print ticket"
+  },
+  "status": {
+    "PENDING": "Pending",
+    "CONFIRMED": "Confirmed",
+    "BOARDED": "Boarded",
+    "CANCELLED": "Cancelled",
+    "EXPIRED": "Expired",
+    "FAILED": "Failed",
+    "NEEDS_REFUND": "Needs refund",
+    "SCHEDULED": "Scheduled",
+    "BOARDING": "Boarding",
+    "DEPARTED": "Departed",
+    "SENT": "Sent"
+  },
+  "roles": {
+    "ROLE_PASSENGER": "Passenger",
+    "ROLE_STAFF": "Staff",
+    "ROLE_BUS_WORKER_ADMIN": "Operator Admin",
+    "ROLE_SUPER_ADMIN": "Super Admin",
+    "ROLE_UNSPECIFIED": "User"
+  },
+  "empty": {
+    "title": "Nothing here yet",
+    "description": "No records matched your current view."
+  },
+  "placeholders": {
+    "comingNext": "This section will be built in the next phase."
+  }
+}

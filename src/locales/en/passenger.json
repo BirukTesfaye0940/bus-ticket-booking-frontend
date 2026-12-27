@@ -1,0 +1,11 @@
+{
+  "heroTitle": "Where are you travelling?",
+  "heroSubtitle": "Search departures across Ethiopian intercity routes and book your seat in ETB.",
+  "origin": "From",
+  "destination": "To",
+  "date": "Date",
+  "selectSeat": "Select seat",
+  "myTicketsTitle": "My tickets",
+  "notificationsTitle": "Notifications",
+  "cancelNotice": "Automatic refunds for confirmed bookings are not yet available online. Cancel only if you want to release your seat."
+}

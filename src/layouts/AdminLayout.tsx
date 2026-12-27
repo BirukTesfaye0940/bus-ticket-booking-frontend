@@ -1,0 +1,80 @@
+import {
+  Bell,
+  Bus,
+  CalendarClock,
+  LayoutDashboard,
+  Map as MapIcon,
+  Users,
+} from 'lucide-react'
+import { useTranslation } from 'react-i18next'
+import { NavLink, Outlet } from 'react-router-dom'
+
+import { BrandMark } from '@/components/shared/BrandMark'
+import { LanguageSwitcher } from '@/components/shared/LanguageSwitcher'
+import { cn } from '@/lib/utils'
+
+const ADMIN_NAV = [
+  { to: '/admin', key: 'overview', icon: LayoutDashboard, end: true },
+  { to: '/admin/buses', key: 'buses', icon: Bus, end: false },
+  { to: '/admin/routes', key: 'routes', icon: MapIcon, end: false },
+  { to: '/admin/schedules', key: 'schedules', icon: CalendarClock, end: false },
+  { to: '/admin/staff', key: 'staff', icon: Users, end: false },
+  { to: '/admin/notifications', key: 'notifications', icon: Bell, end: false },
+] as const
+
+export function AdminLayout() {
+  const { t } = useTranslation(['admin', 'common'])
+
+  return (
+    <div className="flex min-h-svh bg-background">
+      <aside className="hidden w-56 shrink-0 flex-col border-r border-border bg-card md:flex">
+        <div className="flex h-14 items-center gap-2 border-b border-border px-5">
+          <BrandMark to="/admin" />
+        </div>
+        <nav aria-label={t('admin:title')} className="flex flex-1 flex-col gap-1 p-3">
+          {ADMIN_NAV.map(({ to, key, icon: Icon, end }) => (
+            <NavLink
+              key={to}
+              to={to}
+              end={end}
+              className={({ isActive }) =>
+                cn(
+                  'flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors',
+                  isActive
+                    ? 'bg-primary-soft text-primary'
+                    : 'text-muted-foreground hover:bg-muted hover:text-foreground',
+                )
+              }
+            >
+              <Icon className="size-4 shrink-0" />
+              <span className="truncate">{t(`admin:nav.${key}`)}</span>
+            </NavLink>
+          ))}
+        </nav>
+        <div className="border-t border-border p-3">
+          <LanguageSwitcher />
+        </div>
+      </aside>
+
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="flex h-14 items-center justify-between gap-4 border-b border-border bg-card px-4 md:px-6">
+          <div className="flex items-center gap-3">
+            <div className="md:hidden">
+              <BrandMark to="/admin" />
+            </div>
+            <span className="hidden text-sm font-medium text-muted-foreground md:inline">
+              {t('admin:title')}
+            </span>
+          </div>
+          <div className="flex items-center gap-2.5 md:hidden">
+            <LanguageSwitcher />
+          </div>
+        </header>
+
+        <main className="w-full max-w-6xl flex-1 p-4 md:p-6">
+          <Outlet />
+        </main>
+      </div>
+    </div>
+  )
+}

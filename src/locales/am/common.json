@@ -1,0 +1,62 @@
+{
+  "appName": "Wayfare",
+  "tagline": "የከተማ አቋራጭ አውቶቡስ ትኬት",
+  "nav": {
+    "trips": "ጉዞዎች",
+    "myTickets": "ትኬቶቼ",
+    "notifications": "ማሳወቂያዎች",
+    "staffPortal": "የሰራተኞች ክፍል",
+    "adminConsole": "የአስተዳደር ክፍል",
+    "signIn": "ግባ",
+    "register": "መለያ ፍጠር",
+    "signOut": "ውጣ",
+    "account": "መለያ"
+  },
+  "language": {
+    "label": "ቋንቋ",
+    "en": "EN",
+    "am": "አማ"
+  },
+  "actions": {
+    "save": "አስቀምጥ",
+    "cancel": "ሰርዝ",
+    "confirm": "አረጋግጥ",
+    "close": "ዝጋ",
+    "back": "ተመለስ",
+    "search": "ፈልግ",
+    "retry": "እንደገና ሞክር",
+    "previous": "ቀዳሚ",
+    "next": "ቀጣይ",
+    "loading": "በመጫን ላይ…",
+    "view": "ተመልከት",
+    "add": "ጨምር",
+    "print": "ትኬት አትም"
+  },
+  "status": {
+    "PENDING": "በመጠባበቅ ላይ",
+    "CONFIRMED": "የተረጋገጠ",
+    "BOARDED": "ተሳፍሯል",
+    "CANCELLED": "የተሰረዘ",
+    "EXPIRED": "ጊዜው ያለፈበት",
+    "FAILED": "ያልተሳካ",
+    "NEEDS_REFUND": "ተመላሽ ያስፈልጋል",
+    "SCHEDULED": "የተያዘ",
+    "BOARDING": "በመሳፈር ላይ",
+    "DEPARTED": "ተነስቷል",
+    "SENT": "ተልኳል"
+  },
+  "roles": {
+    "ROLE_PASSENGER": "ተሳፋሪ",
+    "ROLE_STAFF": "ሰራተኛ",
+    "ROLE_BUS_WORKER_ADMIN": "የኩባንያ አስተዳዳሪ",
+    "ROLE_SUPER_ADMIN": "ዋና አስተዳዳሪ",
+    "ROLE_UNSPECIFIED": "ተጠቃሚ"
+  },
+  "empty": {
+    "title": "ምንም መረጃ የለም",
+    "description": "በአሁኑ ምርጫዎ የተገኘ መረጃ የለም።"
+  },
+  "placeholders": {
+    "comingNext": "ይህ ክፍል በቀጣዩ ደረጃ ይገነባል።"
+  }
+}

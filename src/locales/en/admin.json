@@ -1,0 +1,11 @@
+{
+  "title": "Admin Console",
+  "nav": {
+    "overview": "Overview",
+    "buses": "Buses",
+    "routes": "Routes",
+    "schedules": "Schedules",
+    "staff": "Staff",
+    "notifications": "Notifications"
+  }
+}
