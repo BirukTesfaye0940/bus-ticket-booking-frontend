@@ -7,6 +7,11 @@ import { AccountPage } from '@/features/auth/pages/AccountPage'
 import { LoginPage } from '@/features/auth/pages/LoginPage'
 import { RegisterPage } from '@/features/auth/pages/RegisterPage'
 import { VerifyEmailPage } from '@/features/auth/pages/VerifyEmailPage'
+import { MyBookingsPage } from '@/features/bookings/pages/MyBookingsPage'
+import { TicketPage } from '@/features/bookings/pages/TicketPage'
+import { ScheduleDetailPage } from '@/features/fleet/pages/ScheduleDetailPage'
+import { SearchPage } from '@/features/fleet/pages/SearchPage'
+import { NotificationsPage } from '@/features/notifications/pages/NotificationsPage'
 import { AdminLayout } from '@/layouts/AdminLayout'
 import { PassengerLayout } from '@/layouts/PassengerLayout'
 import { StaffLayout } from '@/layouts/StaffLayout'
@@ -17,21 +22,13 @@ export const router = createBrowserRouter([
     path: '/',
     element: <PassengerLayout />,
     children: [
-      {
-        index: true,
-        element: (
-          <PlaceholderPage
-            title="Wayfare"
-            description="Phase 1 auth is ready. Phase 2 adds trip search, seat selection, and tickets."
-          />
-        ),
-      },
-      { path: 'schedules/:scheduleId', element: <PlaceholderPage title="Trip details" /> },
+      { index: true, element: <SearchPage /> },
+      { path: 'schedules/:scheduleId', element: <ScheduleDetailPage /> },
       {
         path: 'bookings',
         element: (
           <RequireAuth>
-            <PlaceholderPage title="My tickets" />
+            <MyBookingsPage />
           </RequireAuth>
         ),
       },
@@ -39,7 +36,7 @@ export const router = createBrowserRouter([
         path: 'bookings/:id/ticket',
         element: (
           <RequireAuth>
-            <PlaceholderPage title="Digital ticket" />
+            <TicketPage />
           </RequireAuth>
         ),
       },
@@ -47,7 +44,7 @@ export const router = createBrowserRouter([
         path: 'notifications',
         element: (
           <RequireAuth>
-            <PlaceholderPage title="Notifications" />
+            <NotificationsPage />
           </RequireAuth>
         ),
       },
