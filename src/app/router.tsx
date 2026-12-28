@@ -1,9 +1,16 @@
 import { createBrowserRouter } from 'react-router-dom'
 
 import { PlaceholderPage } from '@/app/PlaceholderPage'
+import { RequireAuth } from '@/app/RequireAuth'
+import { RequireRole } from '@/app/RequireRole'
+import { AccountPage } from '@/features/auth/pages/AccountPage'
+import { LoginPage } from '@/features/auth/pages/LoginPage'
+import { RegisterPage } from '@/features/auth/pages/RegisterPage'
+import { VerifyEmailPage } from '@/features/auth/pages/VerifyEmailPage'
 import { AdminLayout } from '@/layouts/AdminLayout'
 import { PassengerLayout } from '@/layouts/PassengerLayout'
 import { StaffLayout } from '@/layouts/StaffLayout'
+import { ADMIN_ROLES, STAFF_ROLES } from '@/types/api'
 
 export const router = createBrowserRouter([
   {
@@ -15,40 +22,55 @@ export const router = createBrowserRouter([
         element: (
           <PlaceholderPage
             title="Wayfare"
-            description="Foundation ready. Phase 1 adds authentication, Phase 2 adds trip search and booking."
+            description="Phase 1 auth is ready. Phase 2 adds trip search, seat selection, and tickets."
           />
         ),
       },
       { path: 'schedules/:scheduleId', element: <PlaceholderPage title="Trip details" /> },
-      { path: 'bookings', element: <PlaceholderPage title="My tickets" /> },
-      { path: 'bookings/:id/ticket', element: <PlaceholderPage title="Digital ticket" /> },
-      { path: 'notifications', element: <PlaceholderPage title="Notifications" /> },
-      { path: 'verify-email', element: <PlaceholderPage title="Verify email" /> },
+      {
+        path: 'bookings',
+        element: (
+          <RequireAuth>
+            <PlaceholderPage title="My tickets" />
+          </RequireAuth>
+        ),
+      },
+      {
+        path: 'bookings/:id/ticket',
+        element: (
+          <RequireAuth>
+            <PlaceholderPage title="Digital ticket" />
+          </RequireAuth>
+        ),
+      },
+      {
+        path: 'notifications',
+        element: (
+          <RequireAuth>
+            <PlaceholderPage title="Notifications" />
+          </RequireAuth>
+        ),
+      },
+      {
+        path: 'account',
+        element: (
+          <RequireAuth>
+            <AccountPage />
+          </RequireAuth>
+        ),
+      },
+      { path: 'verify-email', element: <VerifyEmailPage /> },
     ],
   },
-  {
-    path: '/login',
-    element: (
-      <main className="mx-auto flex min-h-svh max-w-md items-center px-4 py-12">
-        <div className="w-full">
-          <PlaceholderPage title="Sign in" />
-        </div>
-      </main>
-    ),
-  },
-  {
-    path: '/register',
-    element: (
-      <main className="mx-auto flex min-h-svh max-w-md items-center px-4 py-12">
-        <div className="w-full">
-          <PlaceholderPage title="Create account" />
-        </div>
-      </main>
-    ),
-  },
+  { path: '/login', element: <LoginPage /> },
+  { path: '/register', element: <RegisterPage /> },
   {
     path: '/staff',
-    element: <StaffLayout />,
+    element: (
+      <RequireRole allowed={STAFF_ROLES}>
+        <StaffLayout />
+      </RequireRole>
+    ),
     children: [
       { index: true, element: <PlaceholderPage title="Manifest" /> },
       { path: 'manifest/:scheduleId', element: <PlaceholderPage title="Schedule manifest" /> },
@@ -58,7 +80,11 @@ export const router = createBrowserRouter([
   },
   {
     path: '/admin',
-    element: <AdminLayout />,
+    element: (
+      <RequireRole allowed={ADMIN_ROLES}>
+        <AdminLayout />
+      </RequireRole>
+    ),
     children: [
       { index: true, element: <PlaceholderPage title="Overview" /> },
       { path: 'buses', element: <PlaceholderPage title="Buses" /> },

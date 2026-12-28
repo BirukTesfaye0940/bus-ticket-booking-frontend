@@ -4,6 +4,7 @@ import { NavLink, Outlet } from 'react-router-dom'
 
 import { BrandMark } from '@/components/shared/BrandMark'
 import { LanguageSwitcher } from '@/components/shared/LanguageSwitcher'
+import { AccountMenu } from '@/features/auth/components/AccountMenu'
 import { cn } from '@/lib/utils'
 
 const STAFF_NAV = [
@@ -25,7 +26,10 @@ export function StaffLayout() {
               {t('staff:title')}
             </span>
           </div>
-          <LanguageSwitcher />
+          <div className="flex items-center gap-2">
+            <LanguageSwitcher />
+            <AccountMenu />
+          </div>
         </div>
       </header>
 

@@ -11,6 +11,7 @@ import { NavLink, Outlet } from 'react-router-dom'
 
 import { BrandMark } from '@/components/shared/BrandMark'
 import { LanguageSwitcher } from '@/components/shared/LanguageSwitcher'
+import { AccountMenu } from '@/features/auth/components/AccountMenu'
 import { cn } from '@/lib/utils'
 
 const ADMIN_NAV = [
@@ -66,8 +67,11 @@ export function AdminLayout() {
               {t('admin:title')}
             </span>
           </div>
-          <div className="flex items-center gap-2.5 md:hidden">
-            <LanguageSwitcher />
+          <div className="flex items-center gap-2.5">
+            <div className="md:hidden">
+              <LanguageSwitcher />
+            </div>
+            <AccountMenu />
           </div>
         </header>
 

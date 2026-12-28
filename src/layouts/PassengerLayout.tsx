@@ -3,7 +3,8 @@ import { NavLink, Outlet } from 'react-router-dom'
 
 import { BrandMark } from '@/components/shared/BrandMark'
 import { LanguageSwitcher } from '@/components/shared/LanguageSwitcher'
-import { Button } from '@/components/ui/button'
+import { AccountMenu } from '@/features/auth/components/AccountMenu'
+import { VerifyEmailBanner } from '@/features/auth/components/VerifyEmailBanner'
 import { cn } from '@/lib/utils'
 
 function navLinkClass({ isActive }: { isActive: boolean }) {
@@ -37,12 +38,12 @@ export function PassengerLayout() {
 
           <div className="flex items-center gap-2.5">
             <LanguageSwitcher />
-            <Button variant="outline" size="sm" asChild>
-              <NavLink to="/login">{t('nav.signIn')}</NavLink>
-            </Button>
+            <AccountMenu />
           </div>
         </div>
       </header>
+
+      <VerifyEmailBanner />
 
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6">
         <Outlet />
