@@ -25,6 +25,7 @@
     "back": "Back",
     "search": "Search",
     "retry": "Retry",
+    "refresh": "Refresh",
     "previous": "Previous",
     "next": "Next",
     "loading": "Loading…",
@@ -55,6 +56,11 @@
   "empty": {
     "title": "Nothing here yet",
     "description": "No records matched your current view."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist or was moved.",
+    "action": "Back to trips"
   },
   "placeholders": {
     "comingNext": "This section will be built in the next phase."

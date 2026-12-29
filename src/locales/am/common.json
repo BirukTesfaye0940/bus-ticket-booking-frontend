@@ -25,6 +25,7 @@
     "back": "ተመለስ",
     "search": "ፈልግ",
     "retry": "እንደገና ሞክር",
+    "refresh": "አድስ",
     "previous": "ቀዳሚ",
     "next": "ቀጣይ",
     "loading": "በመጫን ላይ…",
@@ -55,6 +56,11 @@
   "empty": {
     "title": "ምንም መረጃ የለም",
     "description": "በአሁኑ ምርጫዎ የተገኘ መረጃ የለም።"
+  },
+  "notFound": {
+    "title": "ገጹ አልተገኘም",
+    "description": "የሚፈልጉት ገጽ የለም ወይም ተዛውሯል።",
+    "action": "ወደ ጉዞዎች ተመለስ"
   },
   "placeholders": {
     "comingNext": "ይህ ክፍል በቀጣዩ ደረጃ ይገነባል።"

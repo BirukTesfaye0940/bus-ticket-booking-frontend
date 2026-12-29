@@ -1,31 +1,40 @@
+import { Suspense, type ReactNode } from 'react'
 import { createBrowserRouter } from 'react-router-dom'
 
+import {
+  AccountPage,
+  AdminBusSeatsPage,
+  AdminBusesPage,
+  AdminNotificationsPage,
+  AdminOverviewPage,
+  AdminRoutesPage,
+  AdminSchedulesPage,
+  AdminStaffPage,
+  BoardPassengerPage,
+  ManifestPage,
+  MyBookingsPage,
+  NotificationsPage,
+  ProxyBookingPage,
+  ScheduleDetailPage,
+  StaffManifestIndexPage,
+  TicketPage,
+  VerifyEmailPage,
+} from '@/app/lazy-pages'
+import { NotFoundPage } from '@/app/NotFoundPage'
 import { RequireAuth } from '@/app/RequireAuth'
 import { RequireRole } from '@/app/RequireRole'
-import { AdminBusSeatsPage } from '@/features/admin/pages/AdminBusSeatsPage'
-import { AdminBusesPage } from '@/features/admin/pages/AdminBusesPage'
-import { AdminNotificationsPage } from '@/features/admin/pages/AdminNotificationsPage'
-import { AdminOverviewPage } from '@/features/admin/pages/AdminOverviewPage'
-import { AdminRoutesPage } from '@/features/admin/pages/AdminRoutesPage'
-import { AdminSchedulesPage } from '@/features/admin/pages/AdminSchedulesPage'
-import { AdminStaffPage } from '@/features/admin/pages/AdminStaffPage'
-import { AccountPage } from '@/features/auth/pages/AccountPage'
+import { RouteFallback } from '@/app/RouteFallback'
 import { LoginPage } from '@/features/auth/pages/LoginPage'
 import { RegisterPage } from '@/features/auth/pages/RegisterPage'
-import { VerifyEmailPage } from '@/features/auth/pages/VerifyEmailPage'
-import { MyBookingsPage } from '@/features/bookings/pages/MyBookingsPage'
-import { TicketPage } from '@/features/bookings/pages/TicketPage'
-import { ScheduleDetailPage } from '@/features/fleet/pages/ScheduleDetailPage'
 import { SearchPage } from '@/features/fleet/pages/SearchPage'
-import { NotificationsPage } from '@/features/notifications/pages/NotificationsPage'
-import { BoardPassengerPage } from '@/features/staff/pages/BoardPassengerPage'
-import { ManifestPage } from '@/features/staff/pages/ManifestPage'
-import { ProxyBookingPage } from '@/features/staff/pages/ProxyBookingPage'
-import { StaffManifestIndexPage } from '@/features/staff/pages/StaffManifestIndexPage'
 import { AdminLayout } from '@/layouts/AdminLayout'
 import { PassengerLayout } from '@/layouts/PassengerLayout'
 import { StaffLayout } from '@/layouts/StaffLayout'
 import { ADMIN_ROLES, STAFF_ROLES } from '@/types/api'
+
+function withSuspense(node: ReactNode) {
+  return <Suspense fallback={<RouteFallback />}>{node}</Suspense>
+}
 
 export const router = createBrowserRouter([
   {
@@ -33,40 +42,25 @@ export const router = createBrowserRouter([
     element: <PassengerLayout />,
     children: [
       { index: true, element: <SearchPage /> },
-      { path: 'schedules/:scheduleId', element: <ScheduleDetailPage /> },
+      { path: 'schedules/:scheduleId', element: withSuspense(<ScheduleDetailPage />) },
       {
         path: 'bookings',
-        element: (
-          <RequireAuth>
-            <MyBookingsPage />
-          </RequireAuth>
-        ),
+        element: <RequireAuth>{withSuspense(<MyBookingsPage />)}</RequireAuth>,
       },
       {
         path: 'bookings/:id/ticket',
-        element: (
-          <RequireAuth>
-            <TicketPage />
-          </RequireAuth>
-        ),
+        element: <RequireAuth>{withSuspense(<TicketPage />)}</RequireAuth>,
       },
       {
         path: 'notifications',
-        element: (
-          <RequireAuth>
-            <NotificationsPage />
-          </RequireAuth>
-        ),
+        element: <RequireAuth>{withSuspense(<NotificationsPage />)}</RequireAuth>,
       },
       {
         path: 'account',
-        element: (
-          <RequireAuth>
-            <AccountPage />
-          </RequireAuth>
-        ),
+        element: <RequireAuth>{withSuspense(<AccountPage />)}</RequireAuth>,
       },
-      { path: 'verify-email', element: <VerifyEmailPage /> },
+      { path: 'verify-email', element: withSuspense(<VerifyEmailPage />) },
+      { path: '*', element: <NotFoundPage /> },
     ],
   },
   { path: '/login', element: <LoginPage /> },
@@ -79,10 +73,10 @@ export const router = createBrowserRouter([
       </RequireRole>
     ),
     children: [
-      { index: true, element: <StaffManifestIndexPage /> },
-      { path: 'manifest/:scheduleId', element: <ManifestPage /> },
-      { path: 'board', element: <BoardPassengerPage /> },
-      { path: 'proxy', element: <ProxyBookingPage /> },
+      { index: true, element: withSuspense(<StaffManifestIndexPage />) },
+      { path: 'manifest/:scheduleId', element: withSuspense(<ManifestPage />) },
+      { path: 'board', element: withSuspense(<BoardPassengerPage />) },
+      { path: 'proxy', element: withSuspense(<ProxyBookingPage />) },
     ],
   },
   {
@@ -93,13 +87,13 @@ export const router = createBrowserRouter([
       </RequireRole>
     ),
     children: [
-      { index: true, element: <AdminOverviewPage /> },
-      { path: 'buses', element: <AdminBusesPage /> },
-      { path: 'buses/:busId/seats', element: <AdminBusSeatsPage /> },
-      { path: 'routes', element: <AdminRoutesPage /> },
-      { path: 'schedules', element: <AdminSchedulesPage /> },
-      { path: 'staff', element: <AdminStaffPage /> },
-      { path: 'notifications', element: <AdminNotificationsPage /> },
+      { index: true, element: withSuspense(<AdminOverviewPage />) },
+      { path: 'buses', element: withSuspense(<AdminBusesPage />) },
+      { path: 'buses/:busId/seats', element: withSuspense(<AdminBusSeatsPage />) },
+      { path: 'routes', element: withSuspense(<AdminRoutesPage />) },
+      { path: 'schedules', element: withSuspense(<AdminSchedulesPage />) },
+      { path: 'staff', element: withSuspense(<AdminStaffPage />) },
+      { path: 'notifications', element: withSuspense(<AdminNotificationsPage />) },
     ],
   },
 ])

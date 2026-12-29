@@ -66,7 +66,7 @@ export function AdminNotificationsPage() {
             onClick={() => void query.refetch()}
           >
             <RefreshCw className={query.isFetching ? 'animate-spin' : undefined} />
-            <span>{t('common:actions.retry')}</span>
+            <span>{t('common:actions.refresh')}</span>
           </Button>
         }
       />
