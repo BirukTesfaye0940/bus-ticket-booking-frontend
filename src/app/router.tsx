@@ -12,6 +12,10 @@ import { TicketPage } from '@/features/bookings/pages/TicketPage'
 import { ScheduleDetailPage } from '@/features/fleet/pages/ScheduleDetailPage'
 import { SearchPage } from '@/features/fleet/pages/SearchPage'
 import { NotificationsPage } from '@/features/notifications/pages/NotificationsPage'
+import { BoardPassengerPage } from '@/features/staff/pages/BoardPassengerPage'
+import { ManifestPage } from '@/features/staff/pages/ManifestPage'
+import { ProxyBookingPage } from '@/features/staff/pages/ProxyBookingPage'
+import { StaffManifestIndexPage } from '@/features/staff/pages/StaffManifestIndexPage'
 import { AdminLayout } from '@/layouts/AdminLayout'
 import { PassengerLayout } from '@/layouts/PassengerLayout'
 import { StaffLayout } from '@/layouts/StaffLayout'
@@ -69,10 +73,10 @@ export const router = createBrowserRouter([
       </RequireRole>
     ),
     children: [
-      { index: true, element: <PlaceholderPage title="Manifest" /> },
-      { path: 'manifest/:scheduleId', element: <PlaceholderPage title="Schedule manifest" /> },
-      { path: 'board', element: <PlaceholderPage title="Scan ticket" /> },
-      { path: 'proxy', element: <PlaceholderPage title="Cash sale" /> },
+      { index: true, element: <StaffManifestIndexPage /> },
+      { path: 'manifest/:scheduleId', element: <ManifestPage /> },
+      { path: 'board', element: <BoardPassengerPage /> },
+      { path: 'proxy', element: <ProxyBookingPage /> },
     ],
   },
   {
