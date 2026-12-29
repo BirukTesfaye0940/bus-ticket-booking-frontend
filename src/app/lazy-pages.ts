@@ -87,3 +87,4 @@ export const AdminNotificationsPage = lazy(() =>
     default: m.AdminNotificationsPage,
   })),
 )
+
