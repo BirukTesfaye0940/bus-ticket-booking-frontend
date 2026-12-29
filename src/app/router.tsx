@@ -1,8 +1,14 @@
 import { createBrowserRouter } from 'react-router-dom'
 
-import { PlaceholderPage } from '@/app/PlaceholderPage'
 import { RequireAuth } from '@/app/RequireAuth'
 import { RequireRole } from '@/app/RequireRole'
+import { AdminBusSeatsPage } from '@/features/admin/pages/AdminBusSeatsPage'
+import { AdminBusesPage } from '@/features/admin/pages/AdminBusesPage'
+import { AdminNotificationsPage } from '@/features/admin/pages/AdminNotificationsPage'
+import { AdminOverviewPage } from '@/features/admin/pages/AdminOverviewPage'
+import { AdminRoutesPage } from '@/features/admin/pages/AdminRoutesPage'
+import { AdminSchedulesPage } from '@/features/admin/pages/AdminSchedulesPage'
+import { AdminStaffPage } from '@/features/admin/pages/AdminStaffPage'
 import { AccountPage } from '@/features/auth/pages/AccountPage'
 import { LoginPage } from '@/features/auth/pages/LoginPage'
 import { RegisterPage } from '@/features/auth/pages/RegisterPage'
@@ -87,13 +93,13 @@ export const router = createBrowserRouter([
       </RequireRole>
     ),
     children: [
-      { index: true, element: <PlaceholderPage title="Overview" /> },
-      { path: 'buses', element: <PlaceholderPage title="Buses" /> },
-      { path: 'buses/:busId/seats', element: <PlaceholderPage title="Seat layout" /> },
-      { path: 'routes', element: <PlaceholderPage title="Routes" /> },
-      { path: 'schedules', element: <PlaceholderPage title="Schedules" /> },
-      { path: 'staff', element: <PlaceholderPage title="Staff" /> },
-      { path: 'notifications', element: <PlaceholderPage title="Failed notifications" /> },
+      { index: true, element: <AdminOverviewPage /> },
+      { path: 'buses', element: <AdminBusesPage /> },
+      { path: 'buses/:busId/seats', element: <AdminBusSeatsPage /> },
+      { path: 'routes', element: <AdminRoutesPage /> },
+      { path: 'schedules', element: <AdminSchedulesPage /> },
+      { path: 'staff', element: <AdminStaffPage /> },
+      { path: 'notifications', element: <AdminNotificationsPage /> },
     ],
   },
 ])

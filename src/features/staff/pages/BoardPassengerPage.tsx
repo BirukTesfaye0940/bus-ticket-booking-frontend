@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { AlertCircle, CheckCircle2 } from 'lucide-react'
 import { useCallback, useState } from 'react'
 import { useForm } from 'react-hook-form'
@@ -14,7 +14,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { QrScanner } from '@/features/staff/components/QrScanner'
 import { boardSchema, type BoardFormValues } from '@/features/staff/schemas'
-import { staffApi } from '@/features/staff/staff-api'
+import { staffApi, staffKeys } from '@/features/staff/staff-api'
 import { getApiErrorMessage } from '@/lib/errors'
 import { shortId } from '@/lib/format'
 import type { Booking } from '@/types/api'
@@ -25,6 +25,7 @@ type BoardResult =
 
 export function BoardPassengerPage() {
   const { t } = useTranslation(['staff', 'errors'])
+  const queryClient = useQueryClient()
   const [result, setResult] = useState<BoardResult | null>(null)
 
   const {
@@ -42,6 +43,7 @@ export function BoardPassengerPage() {
     onSuccess: (booking) => {
       setResult({ ok: true, booking })
       reset({ booking_id: '' })
+      void queryClient.invalidateQueries({ queryKey: staffKeys.all })
     },
     onError: (err, bookingId) => {
       setResult({

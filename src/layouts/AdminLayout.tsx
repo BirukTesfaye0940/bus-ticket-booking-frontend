@@ -75,6 +75,30 @@ export function AdminLayout() {
           </div>
         </header>
 
+        <nav
+          aria-label={t('admin:title')}
+          className="flex gap-1 overflow-x-auto border-b border-border bg-card px-4 py-2 md:hidden"
+        >
+          {ADMIN_NAV.map(({ to, key, icon: Icon, end }) => (
+            <NavLink
+              key={to}
+              to={to}
+              end={end}
+              className={({ isActive }) =>
+                cn(
+                  'inline-flex shrink-0 items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors',
+                  isActive
+                    ? 'bg-primary-soft text-primary'
+                    : 'text-muted-foreground hover:bg-muted hover:text-foreground',
+                )
+              }
+            >
+              <Icon className="size-3.5 shrink-0" />
+              <span>{t(`admin:nav.${key}`)}</span>
+            </NavLink>
+          ))}
+        </nav>
+
         <main className="w-full max-w-6xl flex-1 p-4 md:p-6">
           <Outlet />
         </main>
