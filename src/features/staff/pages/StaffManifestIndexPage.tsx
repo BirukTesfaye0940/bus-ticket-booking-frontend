@@ -10,6 +10,7 @@ import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
+import { useAuth } from '@/features/auth/useAuth'
 import { useFleetCatalog } from '@/features/fleet/useFleetCatalog'
 import { getApiErrorMessage } from '@/lib/errors'
 import { formatDate, formatTime } from '@/lib/format'
@@ -17,8 +18,10 @@ import type { SupportedLanguage } from '@/lib/storage'
 
 export function StaffManifestIndexPage() {
   const { t, i18n } = useTranslation(['staff', 'common', 'errors'])
+  const { user } = useAuth()
+  const companyId = user?.role === 'ROLE_SUPER_ADMIN' ? undefined : user?.company_id
   const lang: SupportedLanguage = i18n.language === 'am' ? 'am' : 'en'
-  const { schedules, isLoading, isError, error, refetch } = useFleetCatalog(100)
+  const { schedules, isLoading, isError, error, refetch } = useFleetCatalog(100, companyId)
 
   const sorted = useMemo(
     () => [...schedules].sort((a, b) => a.departure_time.localeCompare(b.departure_time)),

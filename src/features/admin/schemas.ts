@@ -60,3 +60,16 @@ export const createStaffSchema = z.object({
 })
 
 export type CreateStaffFormValues = z.infer<typeof createStaffSchema>
+
+export const createCompanySchema = z.object({
+  name: z.string().trim().min(2, 'admin:validation.required'),
+  code: z.string().trim().min(2, 'admin:validation.required'),
+})
+
+export type CreateCompanyFormValues = z.infer<typeof createCompanySchema>
+
+export const createOperatorSchema = createStaffSchema.extend({
+  company_id: z.string().trim().min(1, 'admin:validation.required'),
+})
+
+export type CreateOperatorFormValues = z.infer<typeof createOperatorSchema>

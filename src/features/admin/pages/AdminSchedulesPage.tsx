@@ -44,6 +44,7 @@ import {
   createScheduleSchema,
   type CreateScheduleFormValues,
 } from '@/features/admin/schemas'
+import { useAuth } from '@/features/auth/useAuth'
 import { fleetApi } from '@/features/fleet/fleet-api'
 import { fleetKeys, useFleetCatalog } from '@/features/fleet/useFleetCatalog'
 import { getApiErrorMessage } from '@/lib/errors'
@@ -55,16 +56,18 @@ const SCHEDULE_STATUSES = ['SCHEDULED', 'BOARDING', 'DEPARTED', 'CANCELLED'] as 
 
 export function AdminSchedulesPage() {
   const { t, i18n } = useTranslation(['admin', 'common', 'errors'])
+  const { user } = useAuth()
+  const companyId = user?.role === 'ROLE_BUS_WORKER_ADMIN' ? user.company_id : undefined
   const lang: SupportedLanguage = i18n.language === 'am' ? 'am' : 'en'
   const queryClient = useQueryClient()
   const [offset, setOffset] = useState(0)
   const [dialogOpen, setDialogOpen] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
 
-  const { buses, routes, busMap, routeMap } = useFleetCatalog(100)
+  const { buses, routes, busMap, routeMap } = useFleetCatalog(100, companyId)
   const schedulesQuery = useQuery({
-    queryKey: fleetKeys.schedules(PAGE_SIZE, offset),
-    queryFn: () => fleetApi.listSchedules(PAGE_SIZE, offset),
+    queryKey: fleetKeys.schedules(PAGE_SIZE, offset, companyId),
+    queryFn: () => fleetApi.listSchedules(PAGE_SIZE, offset, companyId),
   })
 
   const {

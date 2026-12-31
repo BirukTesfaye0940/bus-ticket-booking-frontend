@@ -9,12 +9,15 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { adminApi, adminKeys } from '@/features/admin/admin-api'
+import { useAuth } from '@/features/auth/useAuth'
 import { getApiErrorMessage } from '@/lib/errors'
 import { formatCurrency } from '@/lib/format'
 import type { SupportedLanguage } from '@/lib/storage'
 
 export function AdminOverviewPage() {
   const { t, i18n } = useTranslation(['admin', 'common', 'errors'])
+  const { user } = useAuth()
+  const isSuperAdmin = user?.role === 'ROLE_SUPER_ADMIN'
   const lang: SupportedLanguage = i18n.language === 'am' ? 'am' : 'en'
 
   const fleetMetrics = useQuery({
@@ -154,13 +157,22 @@ export function AdminOverviewPage() {
           {t('admin:overview.quickActions')}
         </h2>
         <div className="flex flex-wrap gap-2">
-          {[
-            { to: '/admin/buses', label: t('admin:nav.buses') },
-            { to: '/admin/routes', label: t('admin:nav.routes') },
-            { to: '/admin/schedules', label: t('admin:nav.schedules') },
-            { to: '/admin/staff', label: t('admin:nav.staff') },
-            { to: '/staff', label: t('common:nav.staffPortal') },
-          ].map((link) => (
+          {(isSuperAdmin
+            ? [
+                {
+                  to: '/admin/companies',
+                  label: t('admin:nav.companies', { defaultValue: 'Companies' }),
+                },
+                { to: '/admin/notifications', label: t('admin:nav.notifications') },
+              ]
+            : [
+                { to: '/admin/buses', label: t('admin:nav.buses') },
+                { to: '/admin/routes', label: t('admin:nav.routes') },
+                { to: '/admin/schedules', label: t('admin:nav.schedules') },
+                { to: '/admin/staff', label: t('admin:nav.staff') },
+                { to: '/staff', label: t('common:nav.staffPortal') },
+              ]
+          ).map((link) => (
             <Button key={link.to} variant="outline" size="sm" asChild>
               <Link to={link.to}>
                 <span>{link.label}</span>

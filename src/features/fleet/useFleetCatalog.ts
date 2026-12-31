@@ -11,26 +11,29 @@ export interface EnrichedSchedule extends Schedule {
 
 export const fleetKeys = {
   all: ['fleet'] as const,
-  buses: (limit: number, offset: number) => [...fleetKeys.all, 'buses', limit, offset] as const,
-  routes: (limit: number, offset: number) => [...fleetKeys.all, 'routes', limit, offset] as const,
-  schedules: (limit: number, offset: number) => [...fleetKeys.all, 'schedules', limit, offset] as const,
+  buses: (limit: number, offset: number, companyId?: string) =>
+    [...fleetKeys.all, 'buses', limit, offset, companyId ?? 'all'] as const,
+  routes: (limit: number, offset: number, companyId?: string) =>
+    [...fleetKeys.all, 'routes', limit, offset, companyId ?? 'all'] as const,
+  schedules: (limit: number, offset: number, companyId?: string) =>
+    [...fleetKeys.all, 'schedules', limit, offset, companyId ?? 'all'] as const,
   seats: (busId: string) => [...fleetKeys.all, 'seats', busId] as const,
 }
 
-export function useFleetCatalog(limit = 100) {
+export function useFleetCatalog(limit = 100, companyId?: string) {
   const busesQuery = useQuery({
-    queryKey: fleetKeys.buses(limit, 0),
-    queryFn: () => fleetApi.listBuses(limit, 0),
+    queryKey: fleetKeys.buses(limit, 0, companyId),
+    queryFn: () => fleetApi.listBuses(limit, 0, companyId),
   })
 
   const routesQuery = useQuery({
-    queryKey: fleetKeys.routes(limit, 0),
-    queryFn: () => fleetApi.listRoutes(limit, 0),
+    queryKey: fleetKeys.routes(limit, 0, companyId),
+    queryFn: () => fleetApi.listRoutes(limit, 0, companyId),
   })
 
   const schedulesQuery = useQuery({
-    queryKey: fleetKeys.schedules(limit, 0),
-    queryFn: () => fleetApi.listSchedules(limit, 0),
+    queryKey: fleetKeys.schedules(limit, 0, companyId),
+    queryFn: () => fleetApi.listSchedules(limit, 0, companyId),
   })
 
   const catalog = useMemo(() => {
@@ -53,6 +56,14 @@ export function useFleetCatalog(limit = 100) {
 
     const origins = Array.from(new Set(routes.map((r) => r.origin))).sort()
     const destinations = Array.from(new Set(routes.map((r) => r.destination))).sort()
+    const operators = Array.from(
+      new Set(
+        buses
+          .map((b) => b.operator_name)
+          .concat(schedules.map((s) => s.operator_name ?? ''))
+          .filter(Boolean),
+      ),
+    ).sort()
 
     return {
       buses,
@@ -63,6 +74,7 @@ export function useFleetCatalog(limit = 100) {
       scheduleMap,
       origins,
       destinations,
+      operators,
     }
   }, [busesQuery.data, routesQuery.data, schedulesQuery.data])
 

@@ -28,11 +28,12 @@ const ALL_VALUE = '__all__'
 export function SearchPage() {
   const { t, i18n } = useTranslation(['passenger', 'common', 'errors'])
   const lang: SupportedLanguage = i18n.language === 'am' ? 'am' : 'en'
-  const { schedules, origins, destinations, isLoading, isError, error, refetch } =
+  const { schedules, origins, destinations, operators, isLoading, isError, error, refetch } =
     useFleetCatalog(100)
 
   const [origin, setOrigin] = useState<string>(ALL_VALUE)
   const [destination, setDestination] = useState<string>(ALL_VALUE)
+  const [operator, setOperator] = useState<string>(ALL_VALUE)
   const [date, setDate] = useState<string>('')
 
   const filtered = useMemo(() => {
@@ -40,17 +41,24 @@ export function SearchPage() {
       .filter((s) => {
         if (origin !== ALL_VALUE && s.route?.origin !== origin) return false
         if (destination !== ALL_VALUE && s.route?.destination !== destination) return false
+        const opName = s.bus?.operator_name ?? s.operator_name ?? ''
+        if (operator !== ALL_VALUE && opName !== operator) return false
         if (date && !s.departure_time.startsWith(date)) return false
         return true
       })
       .sort((a, b) => a.departure_time.localeCompare(b.departure_time))
-  }, [schedules, origin, destination, date])
+  }, [schedules, origin, destination, operator, date])
 
-  const hasFilters = origin !== ALL_VALUE || destination !== ALL_VALUE || Boolean(date)
+  const hasFilters =
+    origin !== ALL_VALUE ||
+    destination !== ALL_VALUE ||
+    operator !== ALL_VALUE ||
+    Boolean(date)
 
   const clearFilters = () => {
     setOrigin(ALL_VALUE)
     setDestination(ALL_VALUE)
+    setOperator(ALL_VALUE)
     setDate('')
   }
 
@@ -68,7 +76,7 @@ export function SearchPage() {
 
         <Card>
           <CardContent className="p-4 sm:p-5">
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_1fr_1fr_auto] sm:items-end">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_1fr_1fr_1fr_auto] sm:items-end">
               <div className="space-y-1.5">
                 <Label htmlFor="search-origin">{t('passenger:origin')}</Label>
                 <Select value={origin} onValueChange={setOrigin}>
@@ -99,6 +107,29 @@ export function SearchPage() {
                     {destinations.map((city) => (
                       <SelectItem key={city} value={city}>
                         {city}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div className="space-y-1.5">
+                <Label htmlFor="search-operator">{t('passenger:operator')}</Label>
+                <Select value={operator} onValueChange={setOperator}>
+                  <SelectTrigger id="search-operator">
+                    <SelectValue
+                      placeholder={t('passenger:allOperators', {
+                        defaultValue: 'All operators',
+                      })}
+                    />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value={ALL_VALUE}>
+                      {t('passenger:allOperators', { defaultValue: 'All operators' })}
+                    </SelectItem>
+                    {operators.map((op) => (
+                      <SelectItem key={op} value={op}>
+                        {op}
                       </SelectItem>
                     ))}
                   </SelectContent>

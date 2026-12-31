@@ -34,6 +34,7 @@ import {
 } from '@/components/ui/table'
 import { adminApi, adminKeys } from '@/features/admin/admin-api'
 import { createBusSchema, type CreateBusFormValues } from '@/features/admin/schemas'
+import { useAuth } from '@/features/auth/useAuth'
 import { fleetApi } from '@/features/fleet/fleet-api'
 import { fleetKeys } from '@/features/fleet/useFleetCatalog'
 import { getApiErrorMessage } from '@/lib/errors'
@@ -42,14 +43,16 @@ const PAGE_SIZE = 20
 
 export function AdminBusesPage() {
   const { t } = useTranslation(['admin', 'common', 'errors'])
+  const { user } = useAuth()
+  const companyId = user?.role === 'ROLE_BUS_WORKER_ADMIN' ? user.company_id : undefined
   const queryClient = useQueryClient()
   const [offset, setOffset] = useState(0)
   const [dialogOpen, setDialogOpen] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
 
   const busesQuery = useQuery({
-    queryKey: fleetKeys.buses(PAGE_SIZE, offset),
-    queryFn: () => fleetApi.listBuses(PAGE_SIZE, offset),
+    queryKey: fleetKeys.buses(PAGE_SIZE, offset, companyId),
+    queryFn: () => fleetApi.listBuses(PAGE_SIZE, offset, companyId),
   })
 
   const {

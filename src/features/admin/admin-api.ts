@@ -3,7 +3,10 @@ import type {
   AppNotification,
   BookingMetrics,
   Bus,
+  Company,
   CreateBusPayload,
+  CreateCompanyPayload,
+  CreateOperatorPayload,
   CreateRoutePayload,
   CreateSchedulePayload,
   CreateSeatLayoutPayload,
@@ -12,6 +15,7 @@ import type {
   Route,
   Schedule,
   SeatLayout,
+  User,
   UserResponse,
 } from '@/types/api'
 
@@ -19,10 +23,24 @@ interface ListFailedNotificationsResponse {
   notifications?: AppNotification[]
 }
 
+interface ListCompaniesResponse {
+  companies?: Company[]
+}
+
+interface CompanyResponse {
+  company: Company
+}
+
+interface ListStaffResponse {
+  staff?: User[]
+}
+
 export const adminKeys = {
   all: ['admin'] as const,
   fleetMetrics: () => [...adminKeys.all, 'fleet-metrics'] as const,
   bookingMetrics: () => [...adminKeys.all, 'booking-metrics'] as const,
+  companies: () => [...adminKeys.all, 'companies'] as const,
+  staff: () => [...adminKeys.all, 'staff'] as const,
   failedNotifications: (limit: number, offset: number) =>
     [...adminKeys.all, 'failed-notifications', limit, offset] as const,
 }
@@ -45,6 +63,22 @@ export const adminApi = {
       confirmed_bookings: resp.confirmed_bookings ?? 0,
       boarded_passengers: resp.boarded_passengers ?? 0,
     }
+  },
+
+  listCompanies: async (): Promise<Company[]> => {
+    const resp = await api.get<ListCompaniesResponse>('/auth/admin/companies')
+    return resp.companies ?? []
+  },
+
+  createCompany: (payload: CreateCompanyPayload) =>
+    api.post<CompanyResponse>('/auth/admin/companies', payload),
+
+  createOperator: (payload: CreateOperatorPayload) =>
+    api.post<UserResponse>('/auth/admin/operators', payload),
+
+  listStaff: async (): Promise<User[]> => {
+    const resp = await api.get<ListStaffResponse>('/auth/admin/staff')
+    return resp.staff ?? []
   },
 
   createBus: (payload: CreateBusPayload) => api.post<Bus>('/fleet/buses', payload),

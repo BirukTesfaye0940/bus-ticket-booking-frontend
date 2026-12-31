@@ -57,6 +57,11 @@ export const AdminOverviewPage = lazy(() =>
     default: m.AdminOverviewPage,
   })),
 )
+export const AdminCompaniesPage = lazy(() =>
+  import('@/features/admin/pages/AdminCompaniesPage').then((m) => ({
+    default: m.AdminCompaniesPage,
+  })),
+)
 export const AdminBusesPage = lazy(() =>
   import('@/features/admin/pages/AdminBusesPage').then((m) => ({
     default: m.AdminBusesPage,

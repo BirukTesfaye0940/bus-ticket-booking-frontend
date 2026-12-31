@@ -1,5 +1,6 @@
 import {
   Bell,
+  Building2,
   Bus,
   CalendarClock,
   LayoutDashboard,
@@ -12,19 +13,29 @@ import { NavLink, Outlet } from 'react-router-dom'
 import { BrandMark } from '@/components/shared/BrandMark'
 import { LanguageSwitcher } from '@/components/shared/LanguageSwitcher'
 import { AccountMenu } from '@/features/auth/components/AccountMenu'
+import { useAuth } from '@/features/auth/useAuth'
 import { cn } from '@/lib/utils'
 
-const ADMIN_NAV = [
-  { to: '/admin', key: 'overview', icon: LayoutDashboard, end: true },
-  { to: '/admin/buses', key: 'buses', icon: Bus, end: false },
-  { to: '/admin/routes', key: 'routes', icon: MapIcon, end: false },
-  { to: '/admin/schedules', key: 'schedules', icon: CalendarClock, end: false },
-  { to: '/admin/staff', key: 'staff', icon: Users, end: false },
-  { to: '/admin/notifications', key: 'notifications', icon: Bell, end: false },
+const SUPER_ADMIN_NAV = [
+  { to: '/admin', key: 'overview', icon: LayoutDashboard, end: true, defaultLabel: 'Overview' },
+  { to: '/admin/companies', key: 'companies', icon: Building2, end: false, defaultLabel: 'Companies' },
+  { to: '/admin/notifications', key: 'notifications', icon: Bell, end: false, defaultLabel: 'Notifications' },
+] as const
+
+const OPERATOR_ADMIN_NAV = [
+  { to: '/admin', key: 'overview', icon: LayoutDashboard, end: true, defaultLabel: 'Overview' },
+  { to: '/admin/buses', key: 'buses', icon: Bus, end: false, defaultLabel: 'Buses' },
+  { to: '/admin/routes', key: 'routes', icon: MapIcon, end: false, defaultLabel: 'Routes' },
+  { to: '/admin/schedules', key: 'schedules', icon: CalendarClock, end: false, defaultLabel: 'Schedules' },
+  { to: '/admin/staff', key: 'staff', icon: Users, end: false, defaultLabel: 'Staff' },
+  { to: '/admin/notifications', key: 'notifications', icon: Bell, end: false, defaultLabel: 'Notifications' },
 ] as const
 
 export function AdminLayout() {
   const { t } = useTranslation(['admin', 'common'])
+  const { user } = useAuth()
+  const navItems =
+    user?.role === 'ROLE_SUPER_ADMIN' ? SUPER_ADMIN_NAV : OPERATOR_ADMIN_NAV
 
   return (
     <div className="flex min-h-svh bg-background">
@@ -33,7 +44,7 @@ export function AdminLayout() {
           <BrandMark to="/admin" />
         </div>
         <nav aria-label={t('admin:title')} className="flex flex-1 flex-col gap-1 p-3">
-          {ADMIN_NAV.map(({ to, key, icon: Icon, end }) => (
+          {navItems.map(({ to, key, icon: Icon, end, defaultLabel }) => (
             <NavLink
               key={to}
               to={to}
@@ -48,7 +59,9 @@ export function AdminLayout() {
               }
             >
               <Icon className="size-4 shrink-0" />
-              <span className="truncate">{t(`admin:nav.${key}`)}</span>
+              <span className="truncate">
+                {t(`admin:nav.${key}`, { defaultValue: defaultLabel })}
+              </span>
             </NavLink>
           ))}
         </nav>
@@ -79,7 +92,7 @@ export function AdminLayout() {
           aria-label={t('admin:title')}
           className="flex gap-1 overflow-x-auto border-b border-border bg-card px-4 py-2 md:hidden"
         >
-          {ADMIN_NAV.map(({ to, key, icon: Icon, end }) => (
+          {navItems.map(({ to, key, icon: Icon, end, defaultLabel }) => (
             <NavLink
               key={to}
               to={to}
@@ -94,7 +107,7 @@ export function AdminLayout() {
               }
             >
               <Icon className="size-3.5 shrink-0" />
-              <span>{t(`admin:nav.${key}`)}</span>
+              <span>{t(`admin:nav.${key}`, { defaultValue: defaultLabel })}</span>
             </NavLink>
           ))}
         </nav>

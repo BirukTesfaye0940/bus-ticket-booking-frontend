@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useMutation } from '@tanstack/react-query'
-import { AlertCircle, Info } from 'lucide-react'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { AlertCircle } from 'lucide-react'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -13,15 +13,24 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { adminApi } from '@/features/admin/admin-api'
+import { Skeleton } from '@/components/ui/skeleton'
+import { adminApi, adminKeys } from '@/features/admin/admin-api'
 import { createStaffSchema, type CreateStaffFormValues } from '@/features/admin/schemas'
+import { useAuth } from '@/features/auth/useAuth'
 import { getApiErrorMessage } from '@/lib/errors'
-import type { User } from '@/types/api'
 
 export function AdminStaffPage() {
   const { t } = useTranslation(['admin', 'common', 'errors'])
-  const [createdStaff, setCreatedStaff] = useState<User[]>([])
+  const { user } = useAuth()
+  const queryClient = useQueryClient()
   const [submitError, setSubmitError] = useState<string | null>(null)
+
+  const canCreateStaff = user?.role === 'ROLE_BUS_WORKER_ADMIN'
+
+  const staffQuery = useQuery({
+    queryKey: adminKeys.staff(),
+    queryFn: adminApi.listStaff,
+  })
 
   const {
     register,
@@ -46,14 +55,16 @@ export function AdminStaffPage() {
         phone_number: values.phone_number.trim(),
         password: values.password,
       }),
-    onSuccess: (resp) => {
+    onSuccess: () => {
       setSubmitError(null)
-      setCreatedStaff((prev) => [resp.user, ...prev])
       reset()
+      void queryClient.invalidateQueries({ queryKey: adminKeys.staff() })
       toast.success(t('admin:staff.created'))
     },
     onError: (err) => setSubmitError(getApiErrorMessage(err, t)),
   })
+
+  const staff = staffQuery.data ?? []
 
   return (
     <div className="space-y-6">
@@ -62,108 +73,127 @@ export function AdminStaffPage() {
         description={t('admin:staff.subtitle')}
       />
 
-      <Alert variant="neutral">
-        <Info />
-        <AlertDescription>{t('admin:staff.listNote')}</AlertDescription>
-      </Alert>
+      <div
+        className={
+          canCreateStaff
+            ? 'grid gap-6 lg:grid-cols-[400px_1fr] lg:items-start'
+            : 'space-y-6'
+        }
+      >
+        {canCreateStaff ? (
+          <Card>
+            <CardHeader>
+              <CardTitle>{t('admin:staff.createTitle')}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <form
+                onSubmit={handleSubmit((values) => mutation.mutate(values))}
+                className="space-y-4"
+                noValidate
+              >
+                {submitError ? (
+                  <Alert variant="danger">
+                    <AlertCircle />
+                    <AlertDescription>{submitError}</AlertDescription>
+                  </Alert>
+                ) : null}
 
-      <div className="grid gap-6 lg:grid-cols-[400px_1fr] lg:items-start">
+                <div className="space-y-1.5">
+                  <Label htmlFor="staff-name">{t('admin:staff.fullName')}</Label>
+                  <Input
+                    id="staff-name"
+                    placeholder={t('admin:staff.fullNamePlaceholder')}
+                    {...register('full_name')}
+                  />
+                  {errors.full_name?.message ? (
+                    <p className="text-xs text-destructive">
+                      {t(errors.full_name.message)}
+                    </p>
+                  ) : null}
+                </div>
+
+                <div className="space-y-1.5">
+                  <Label htmlFor="staff-email">{t('admin:staff.email')}</Label>
+                  <Input
+                    id="staff-email"
+                    type="email"
+                    placeholder={t('admin:staff.emailPlaceholder')}
+                    {...register('email')}
+                  />
+                  {errors.email?.message ? (
+                    <p className="text-xs text-destructive">{t(errors.email.message)}</p>
+                  ) : null}
+                </div>
+
+                <div className="space-y-1.5">
+                  <Label htmlFor="staff-phone">{t('admin:staff.phoneNumber')}</Label>
+                  <Input
+                    id="staff-phone"
+                    type="tel"
+                    placeholder={t('admin:staff.phonePlaceholder')}
+                    className="tabular-nums"
+                    {...register('phone_number')}
+                  />
+                  {errors.phone_number?.message ? (
+                    <p className="text-xs text-destructive">
+                      {t(errors.phone_number.message)}
+                    </p>
+                  ) : null}
+                </div>
+
+                <div className="space-y-1.5">
+                  <Label htmlFor="staff-password">{t('admin:staff.password')}</Label>
+                  <Input
+                    id="staff-password"
+                    type="password"
+                    placeholder={t('admin:staff.passwordPlaceholder')}
+                    {...register('password')}
+                  />
+                  {errors.password?.message ? (
+                    <p className="text-xs text-destructive">
+                      {t(errors.password.message)}
+                    </p>
+                  ) : null}
+                </div>
+
+                <Button type="submit" className="w-full" disabled={mutation.isPending}>
+                  {mutation.isPending
+                    ? t('admin:staff.creating')
+                    : t('admin:staff.createAction')}
+                </Button>
+              </form>
+            </CardContent>
+          </Card>
+        ) : null}
+
         <Card>
           <CardHeader>
-            <CardTitle>{t('admin:staff.createTitle')}</CardTitle>
+            <CardTitle>
+              {t('admin:staff.directoryTitle', { defaultValue: 'Staff directory' })}
+            </CardTitle>
           </CardHeader>
           <CardContent>
-            <form
-              onSubmit={handleSubmit((values) => mutation.mutate(values))}
-              className="space-y-4"
-              noValidate
-            >
-              {submitError ? (
-                <Alert variant="danger">
-                  <AlertCircle />
-                  <AlertDescription>{submitError}</AlertDescription>
-                </Alert>
-              ) : null}
+            {staffQuery.isError ? (
+              <Alert variant="danger">
+                <AlertCircle />
+                <AlertDescription>{getApiErrorMessage(staffQuery.error, t)}</AlertDescription>
+              </Alert>
+            ) : null}
 
-              <div className="space-y-1.5">
-                <Label htmlFor="staff-name">{t('admin:staff.fullName')}</Label>
-                <Input
-                  id="staff-name"
-                  placeholder={t('admin:staff.fullNamePlaceholder')}
-                  {...register('full_name')}
-                />
-                {errors.full_name?.message ? (
-                  <p className="text-xs text-destructive">
-                    {t(errors.full_name.message)}
-                  </p>
-                ) : null}
+            {staffQuery.isLoading ? (
+              <div className="space-y-2">
+                <Skeleton className="h-12 w-full" />
+                <Skeleton className="h-12 w-full" />
               </div>
-
-              <div className="space-y-1.5">
-                <Label htmlFor="staff-email">{t('admin:staff.email')}</Label>
-                <Input
-                  id="staff-email"
-                  type="email"
-                  placeholder={t('admin:staff.emailPlaceholder')}
-                  {...register('email')}
-                />
-                {errors.email?.message ? (
-                  <p className="text-xs text-destructive">{t(errors.email.message)}</p>
-                ) : null}
-              </div>
-
-              <div className="space-y-1.5">
-                <Label htmlFor="staff-phone">{t('admin:staff.phoneNumber')}</Label>
-                <Input
-                  id="staff-phone"
-                  type="tel"
-                  placeholder={t('admin:staff.phonePlaceholder')}
-                  className="tabular-nums"
-                  {...register('phone_number')}
-                />
-                {errors.phone_number?.message ? (
-                  <p className="text-xs text-destructive">
-                    {t(errors.phone_number.message)}
-                  </p>
-                ) : null}
-              </div>
-
-              <div className="space-y-1.5">
-                <Label htmlFor="staff-password">{t('admin:staff.password')}</Label>
-                <Input
-                  id="staff-password"
-                  type="password"
-                  placeholder={t('admin:staff.passwordPlaceholder')}
-                  {...register('password')}
-                />
-                {errors.password?.message ? (
-                  <p className="text-xs text-destructive">
-                    {t(errors.password.message)}
-                  </p>
-                ) : null}
-              </div>
-
-              <Button type="submit" className="w-full" disabled={mutation.isPending}>
-                {mutation.isPending
-                  ? t('admin:staff.creating')
-                  : t('admin:staff.createAction')}
-              </Button>
-            </form>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>{t('admin:staff.sessionTitle')}</CardTitle>
-          </CardHeader>
-          <CardContent>
-            {createdStaff.length === 0 ? (
+            ) : staff.length === 0 ? (
               <p className="py-6 text-center text-sm text-muted-foreground">
-                {t('admin:staff.emptySession')}
+                {t('admin:staff.emptyDirectory', {
+                  defaultValue: 'No staff accounts found for your company.',
+                })}
               </p>
             ) : (
               <div className="divide-y divide-border">
-                {createdStaff.map((member) => (
+                {staff.map((member) => (
                   <div
                     key={member.id}
                     className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"

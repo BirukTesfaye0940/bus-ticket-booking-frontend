@@ -5,6 +5,7 @@ import {
   AccountPage,
   AdminBusSeatsPage,
   AdminBusesPage,
+  AdminCompaniesPage,
   AdminNotificationsPage,
   AdminOverviewPage,
   AdminRoutesPage,
@@ -88,6 +89,14 @@ export const router = createBrowserRouter([
     ),
     children: [
       { index: true, element: withSuspense(<AdminOverviewPage />) },
+      {
+        path: 'companies',
+        element: (
+          <RequireRole allowed={['ROLE_SUPER_ADMIN']}>
+            {withSuspense(<AdminCompaniesPage />)}
+          </RequireRole>
+        ),
+      },
       { path: 'buses', element: withSuspense(<AdminBusesPage />) },
       { path: 'buses/:busId/seats', element: withSuspense(<AdminBusSeatsPage />) },
       { path: 'routes', element: withSuspense(<AdminRoutesPage />) },

@@ -17,27 +17,35 @@ interface ListBusSeatsResponse {
   seats?: SeatLayout[]
 }
 
+function buildFleetParams(limit: number, offset: number, companyId?: string) {
+  const params: Record<string, string | number> = { limit, offset }
+  if (companyId) {
+    params.company_id = companyId
+  }
+  return params
+}
+
 export const fleetApi = {
-  listBuses: async (limit = 50, offset = 0): Promise<Bus[]> => {
+  listBuses: async (limit = 50, offset = 0, companyId?: string): Promise<Bus[]> => {
     const resp = await api.get<ListBusesResponse>('/fleet/buses', {
       auth: false,
-      params: { limit, offset },
+      params: buildFleetParams(limit, offset, companyId),
     })
     return resp.buses ?? []
   },
 
-  listRoutes: async (limit = 50, offset = 0): Promise<Route[]> => {
+  listRoutes: async (limit = 50, offset = 0, companyId?: string): Promise<Route[]> => {
     const resp = await api.get<ListRoutesResponse>('/fleet/routes', {
       auth: false,
-      params: { limit, offset },
+      params: buildFleetParams(limit, offset, companyId),
     })
     return resp.routes ?? []
   },
 
-  listSchedules: async (limit = 50, offset = 0): Promise<Schedule[]> => {
+  listSchedules: async (limit = 50, offset = 0, companyId?: string): Promise<Schedule[]> => {
     const resp = await api.get<ListSchedulesResponse>('/fleet/schedules', {
       auth: false,
-      params: { limit, offset },
+      params: buildFleetParams(limit, offset, companyId),
     })
     return resp.schedules ?? []
   },

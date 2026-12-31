@@ -85,6 +85,29 @@ export interface Schedule {
   arrival_time: string
   price: number
   status: ScheduleStatus
+  company_id?: string
+  operator_name?: string
+}
+
+export interface Company {
+  id: string
+  name: string
+  code: string
+  status: string
+  created_at?: string
+}
+
+export interface CreateCompanyPayload {
+  name: string
+  code: string
+}
+
+export interface CreateOperatorPayload {
+  email: string
+  password: string
+  full_name: string
+  phone_number: string
+  company_id: string
 }
 
 export interface FleetMetrics {

@@ -19,6 +19,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
+import { useAuth } from '@/features/auth/useAuth'
 import { SeatMap } from '@/features/fleet/components/SeatMap'
 import { fleetApi } from '@/features/fleet/fleet-api'
 import { fleetKeys, useFleetCatalog } from '@/features/fleet/useFleetCatalog'
@@ -39,9 +40,11 @@ interface IssuedTicket {
 
 export function ProxyBookingPage() {
   const { t, i18n } = useTranslation(['staff', 'errors'])
+  const { user } = useAuth()
+  const companyId = user?.role === 'ROLE_SUPER_ADMIN' ? undefined : user?.company_id
   const lang: SupportedLanguage = i18n.language === 'am' ? 'am' : 'en'
   const queryClient = useQueryClient()
-  const { schedules, scheduleMap } = useFleetCatalog(100)
+  const { schedules, scheduleMap } = useFleetCatalog(100, companyId)
 
   const [issued, setIssued] = useState<IssuedTicket | null>(null)
   const [submitError, setSubmitError] = useState<string | null>(null)
